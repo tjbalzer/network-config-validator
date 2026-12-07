@@ -1,32 +1,57 @@
 testbed:
-  name: Production-Core-Network
+  name: agentic-ai-lab-preprod
   credentials:
     default:
-      username: "%ENV{PYATS_USERNAME}"
-      password: "%ENV{PYATS_PASSWORD}"
+      username: admin
+      password: admin
     enable:
-      password: "%ENV{PYATS_ENABLE_PASSWORD}"
+      password: admin
 
 devices:
-  Core-Router-1:
-    os: iosxe
-    type: router
+  clab-agentic-ai-lab-preprod-leaf1:
+    os: eos
+    type: switch
     connections:
       cli:
         protocol: ssh
-        ip: 192.168.10.1
+        ip: 172.20.20.4
         port: 22
-        # Kurze Timeouts verhindern, dass der AI Agent bei unerreichbaren Geräten lange hängt
         arguments:
-          connection_timeout: 10
+          connection_timeout: 15
+          ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
 
-  Core-Switch-1:
+  clab-agentic-ai-lab-preprod-leaf2:
+    os: eos
+    type: switch
+    connections:
+      cli:
+        protocol: ssh
+        ip: 172.20.20.5
+        port: 22
+        arguments:
+          connection_timeout: 15
+          ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+  clab-agentic-ai-lab-preprod-spine1:
     os: nxos
     type: switch
     connections:
       cli:
         protocol: ssh
-        ip: 192.168.10.2
+        ip: 172.20.20.2
         port: 22
         arguments:
-          connection_timeout: 10
+          connection_timeout: 15
+          ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+  clab-agentic-ai-lab-preprod-spine2:
+    os: nxos
+    type: switch
+    connections:
+      cli:
+        protocol: ssh
+        ip: 172.20.20.3
+        port: 22
+        arguments:
+          connection_timeout: 15
+          ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
