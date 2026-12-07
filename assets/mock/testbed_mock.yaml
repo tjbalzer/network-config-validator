@@ -1,0 +1,12 @@
+# testbed_mock.yaml
+testbed:
+  name: Mock-Testbed
+
+devices:
+  Mock-Router-1:
+    os: iosxe
+    type: router
+    connections:
+      cli:
+        command: mock_device_cli --os iosxe --mock_data_dir assets/mock --state enable
+        protocol: unknown

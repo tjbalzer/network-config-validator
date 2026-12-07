@@ -1,0 +1,13 @@
+[project]
+name = "network-config-validator"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Thomas Balzer", email = "thomas.balzer@web.de" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pyats[full]>=26.10",
+    "setuptools>=79.0.1",
+]

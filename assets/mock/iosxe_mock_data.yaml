@@ -1,0 +1,152 @@
+# assets/mock/iosxe_mock_data.yaml
+enable:
+  prompt: "Router#"
+  preface: |
+    Router#
+  commands:
+    "enable": ""
+    "term length 0": ""
+    "term width 0": ""
+    "terminal length 0": ""
+    "terminal width 0": ""
+    "show install summary": ""
+    "show version": |
+      Cisco IOS XE Software, Version 17.09.04a
+    "show version | include operating mode": "Router operating mode: Autonomous"
+    "show running-config | section router ospf 1": |
+      router ospf 1
+       router-id 10.255.0.1
+    "show ip protocols": ""
+    "show ip ospf": |
+       Routing Process "ospf 1" with ID 10.255.0.1
+       Start time: 00:01:00.000, Time elapsed: 1d00h
+       Supports only single TOS(TOS0) routes
+       Supports opaque LSA
+       Supports Link-local Signaling (LLS)
+       Supports area transit capability
+       Supports NSSA (compatible with RFC 3101)
+       Supports Database Overflow
+       Supports Database Overflow Light
+       Event-log enabled, Maximum number of events: 1000, Mode: cyclic
+       Router is not originating router-LSAs with maximum metric
+       Initial SPF schedule delay 5000 msecs
+       Minimum hold time between two consecutive SPFs 10000 msecs
+       Maximum wait time between two consecutive SPFs 10000 msecs
+       Incremental-SPF disabled
+       Minimum LSA interval 5 secs
+       Minimum LSA arrival 1000 msecs
+       LSA group pacing timer 240 secs
+       Interface flood pacing timer 33 msecs
+       Retransmission pacing timer 66 msecs
+       Number of external LSA 0. Checksum Sum 0x000000
+       Number of opaque AS LSA 0. Checksum Sum 0x000000
+       Number of DCbitless external and opaque AS LSA 0
+       Number of DoNotAge external and opaque AS LSA 0
+       Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+       Number of areas transit capable is 0
+       External flood list length 0
+       IETF NSF helper support enabled
+       Cisco NSF helper support enabled
+       Reference bandwidth unit is 100 mbps
+          Area BACKBONE(0)
+              Number of interfaces in this area is 2
+              Area has no authentication
+              SPF algorithm last executed 00:15:00.000 ago
+              SPF algorithm executed 4 times
+              Area ranges are
+              Number of LSA 3. Checksum Sum 0x01A2B3
+              Number of opaque link LSA 0. Checksum Sum 0x000000
+              Number of DCbitless LSA 0
+              Number of indication LSA 0
+              Number of DoNotAge LSA 0
+              Flood list length 0
+    "show ip ospf interface": |
+      GigabitEthernet1 is up, line protocol is up 
+        Internet Address 10.0.12.1/24, Area 0, Attached via Network Statement
+        Process ID 1, Router ID 10.255.0.1, Network Type BROADCAST, Cost: 1
+        Topology-MTID    Cost    Disabled    Shutdown      Topology Name
+              0           1         no          no            Base
+        Transmit Delay is 1 sec, State DR, Priority 1
+        Designated Router (ID) 10.255.0.2, Interface address 10.0.12.2
+        Backup Designated router (ID) 10.255.0.1, Interface address 10.0.12.1
+        Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+      GigabitEthernet2 is up, line protocol is up 
+        Internet Address 10.0.13.1/24, Area 0, Attached via Network Statement
+        Process ID 1, Router ID 10.255.0.1, Network Type BROADCAST, Cost: 1
+        Topology-MTID    Cost    Disabled    Shutdown      Topology Name
+              0           1         no          no            Base
+        Transmit Delay is 1 sec, State BDR, Priority 1
+        Designated Router (ID) 10.255.0.1, Interface address 10.0.13.1
+        Backup Designated router (ID) 10.255.0.3, Interface address 10.0.13.3
+        Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+    "show ip ospf neighbor detail": |
+       Neighbor 10.255.0.2, interface address 10.0.12.2
+          In the area 0 via interface GigabitEthernet1
+          Neighbor priority is 1, State is FULL, 6 state changes
+          DR is 10.0.12.2 BDR is 10.0.12.1
+          Options is 0x12 in Hello (E-bit, L-bit)
+          Options is 0x52 in DBD (E-bit, L-bit, O-bit)
+          LLS Options is 0x1 (LR)
+          Dead timer due in 00:00:35
+          Neighbor is up for 01:00:00
+          Index 1/1/1, retransmission queue length 0, number of retransmission 0
+          First 0x0(0)/0x0(0)/0x0(0) Next 0x0(0)/0x0(0)/0x0(0)
+          Last retransmission scan length is 0, maximum is 0
+          Last retransmission scan time is 0 msec, maximum is 0 msec
+       Neighbor 10.255.0.3, interface address 10.0.13.3
+          In the area 0 via interface GigabitEthernet2
+          Neighbor priority is 1, State is EXSTART, 2 state changes
+          DR is 10.0.13.1 BDR is 10.0.13.3
+          Options is 0x12 in Hello (E-bit, L-bit)
+          Options is 0x52 in DBD (E-bit, L-bit, O-bit)
+          LLS Options is 0x1 (LR)
+          Dead timer due in 00:00:38
+          Neighbor is up for 00:05:00
+          Index 1/2/2, retransmission queue length 1, number of retransmission 3
+          First 0x0(0)/0x0(0)/0x0(0) Next 0x0(0)/0x0(0)/0x0(0)
+          Last retransmission scan length is 1, maximum is 1
+          Last retransmission scan time is 0 msec, maximum is 0 msec
+    "show ip ospf interface GigabitEthernet1": |
+      GigabitEthernet1 is up, line protocol is up 
+        Internet Address 10.0.12.1/24, Area 0, Attached via Network Statement
+        Process ID 1, Router ID 10.255.0.1, Network Type BROADCAST, Cost: 1
+        Topology-MTID    Cost    Disabled    Shutdown      Topology Name
+              0           1         no          no            Base
+        Transmit Delay is 1 sec, State DR, Priority 1
+        Designated Router (ID) 10.255.0.2, Interface address 10.0.12.2
+        Backup Designated router (ID) 10.255.0.1, Interface address 10.0.12.1
+        Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+    "show ip ospf interface GigabitEthernet2": |
+      GigabitEthernet2 is up, line protocol is up 
+        Internet Address 10.0.13.1/24, Area 0, Attached via Network Statement
+        Process ID 1, Router ID 10.255.0.1, Network Type BROADCAST, Cost: 1
+        Topology-MTID    Cost    Disabled    Shutdown      Topology Name
+              0           1         no          no            Base
+        Transmit Delay is 1 sec, State BDR, Priority 1
+        Designated Router (ID) 10.255.0.1, Interface address 10.0.13.1
+        Backup Designated router (ID) 10.255.0.3, Interface address 10.0.13.3
+        Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+    "show ip ospf database router": ""
+    "show ip ospf database network": ""
+    "show ip ospf database summary": ""
+    "show ip ospf database external": ""
+    "show ip ospf database opaque-area": ""
+    "show ip ospf virtual-links": ""
+    "show ip ospf sham-links": ""
+    "show ip ospf mpls ldp interface": ""
+    "show ip ospf mpls traffic-eng link": ""
+    "show ntp associations": |2
+        address         ref clock       st   when   poll reach  delay  offset   disp
+      *~10.0.0.1        192.53.103.108   1     42     64   377  12.340  -0.560   1.230
+        * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+    "show ntp config": |
+      ntp server 10.0.0.1
+    "show ntp status": |
+      Clock is synchronized, stratum 2, reference is 10.0.0.1
+      nominal freq is 250.0000 Hz, actual freq is 250.0000 Hz, precision is 2**10
+      ntp uptime is 144000 (1/100 of seconds), resolves to 1000
+      reference time is E9A1B2C3.12345678 (23:15:00.000 UTC Sun Dec 6 2026)
+      clock offset is -0.5600 msec, root delay is 12.34 msec
+      root dispersion is 2.45 msec, peer dispersion is 1.23 msec
+      loopfilter state is 'CTRL' (Normal Controlled Loop), drift is 0.000000000 s/s
+      system poll interval is 64, last update was 42 sec ago.

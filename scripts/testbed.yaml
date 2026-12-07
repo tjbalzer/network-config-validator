@@ -1,0 +1,32 @@
+testbed:
+  name: Production-Core-Network
+  credentials:
+    default:
+      username: "%ENV{PYATS_USERNAME}"
+      password: "%ENV{PYATS_PASSWORD}"
+    enable:
+      password: "%ENV{PYATS_ENABLE_PASSWORD}"
+
+devices:
+  Core-Router-1:
+    os: iosxe
+    type: router
+    connections:
+      cli:
+        protocol: ssh
+        ip: 192.168.10.1
+        port: 22
+        # Kurze Timeouts verhindern, dass der AI Agent bei unerreichbaren Geräten lange hängt
+        arguments:
+          connection_timeout: 10
+
+  Core-Switch-1:
+    os: nxos
+    type: switch
+    connections:
+      cli:
+        protocol: ssh
+        ip: 192.168.10.2
+        port: 22
+        arguments:
+          connection_timeout: 10
