@@ -53,6 +53,17 @@ Strictly adhere to these findings from previous development when extending the c
    * Always start in `--state enable` and include `"enable": ""` as well as `"show version | include operating mode": "Router operating mode: Autonomous"` as dummy commands.
    * For CLI outputs starting with `*` (such as `show ntp associations`), use the YAML block indicator **`|2`** so the YAML parser does not interpret `*~` as a YAML alias.
    * In `testbed_mock.yaml`, `mock_device_cli` **does not expand tildes (`~`)**—specify `--mock_data_dir` either relative to the working directory (`assets/mock`) or as a full absolute path (`/Users/tom/...`).
+5. **Always Set `learn_hostname=True` in `device.connect(...)`:**
+   Containerlab and similar lab environments prepend topology prefixes to container/device names in `testbed.yaml` (e.g., `clab-agentic-ai-lab-preprod-spine1`), whereas the actual CLI prompt on the device uses the internal hostname (`preprod-spine1#`). Without `learn_hostname=True`, Unicon fails with `Invalid hostname detected` / `Failed while bringing device to "any" state`. Every `device.connect(...)` call across all existing and new scripts must include:
+
+   ```python
+   device.connect(
+       log_stdout=False,
+       init_exec_commands=[],
+       init_config_commands=[],
+       learn_hostname=True,
+   )
+   ```
 
 ---
 

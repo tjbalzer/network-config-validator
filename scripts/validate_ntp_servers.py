@@ -17,6 +17,7 @@ def validate_ntp(testbed_path: str, device_name: str, expected_servers: list):
             log_stdout=False,
             init_exec_commands=[],
             init_config_commands=[],
+            learn_hostname=True,
         )
 
         # Vendor-agnostic operational state learning (IOS-XE, NX-OS, Arista cEOS)

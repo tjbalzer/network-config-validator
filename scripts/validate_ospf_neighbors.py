@@ -8,9 +8,7 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 from genie.testbed import load
 
 
-def validate_ospf(
-    testbed_path: str, device_name: str, expected_neighbors: list
-):
+def validate_ospf(testbed_path: str, device_name: str, expected_neighbors: list):
     """Validates whether all expected OSPF neighbors are present and in FULL state."""
     try:
         testbed = load(testbed_path)
@@ -19,6 +17,7 @@ def validate_ospf(
             log_stdout=False,
             init_exec_commands=[],
             init_config_commands=[],
+            learn_hostname=True,
         )
 
         # Vendor-agnostic operational state learning (IOS-XE, NX-OS, Arista cEOS)
